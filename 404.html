@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>404 · page not found</title>
+<script>
+async function destination() {
+  try {
+    const path = decodeURIComponent(location.pathname);
+    const match = /^\/(?:files\/)?([^/]+\.pdf)$/.exec(path);
+    if (match) {
+      const file = match[1];
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(file));
+      const key = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
+      if ([
+        "65e4344893dc1ed97ca38bec1aca0a66ba7f3aaa9543ea57ba2d43aad80dcb4e",
+        "25ef7d01678d10f23735d8114faaa5a75a9f382006d44ff03dc239df1484e735",
+        "e6ae68ddb59675d3bf44c1e82edc3e139c3774753babf96e4041fa4ec16c1b9a",
+        "bcd382ce666a7261ccb92b43bba5d69bf3f46c77affd5dcf615c2790a880bc20",
+        "9e085717d29bfcfe36ebfb57dec66a7efb4a32d39e32febcee7b8bfa7fd50dff"
+      ].includes(key)) {
+        return "https://evigbyen.net/files/" + file.replace(/_.*\.pdf$/, ".pdf").toLowerCase();
+      }
+    }
+  } catch {}
+  return null;
+}
+const route = destination();
+</script>
+<noscript><meta http-equiv="refresh" content="5;url=https://evigbyen.net/academia"></noscript>
+<style>
+*{box-sizing:border-box}
+body{--bg:#fff;--ink:#031126;--subtle:#eae9e2;margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.night{--bg:#031126;--ink:#f7f6f1;--subtle:#14294a}
+a,button{color:inherit;font:inherit}
+a{text-decoration:none}
+a:hover,a:focus-visible,p a{text-decoration:underline;text-underline-offset:.16em}
+header,.brand,nav,.actions{display:flex;align-items:center}
+header{position:relative;max-width:1512px;margin:auto;padding:42px clamp(40px,15vw - 132px,88px) 36px;justify-content:space-between}
+.brand{gap:12px;font-size:27px;font-weight:700;line-height:1;letter-spacing:-.04em}
+.brand svg{width:85px;display:block}
+nav,.actions{gap:24px;font-size:19px;font-weight:500;letter-spacing:-.025em}
+button,.profile{display:grid;place-items:center;border:1px solid var(--ink);border-radius:8px;background:var(--bg);width:35px;height:35px;padding:0;cursor:pointer}
+.profile,.menu{background:var(--ink);color:var(--bg)}
+.profile{margin-right:-5px}
+.actions svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+.menu,.night .moon,body:not(.night) .sun{display:none}
+main{text-align:center;padding:clamp(52px,10.8vw,156px) 22px 24px;min-height:56svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{margin:0;width:100%;font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-.035em}
+h1 svg{display:block;margin:0 auto 24px;width:min(100%,45.4vw,87svh,672px);height:auto}
+p{font-size:clamp(16px,1.36vw,20px);line-height:1.5;letter-spacing:-.02em;margin:20px auto 0;text-wrap:balance}
+p a{font-weight:600}
+#time{white-space:nowrap}
+@media(max-width:1119px){
+  header{padding:24px 24px 20px}
+  .brand{font-size:16px;gap:8px}
+  .brand svg{width:48px}
+  .actions{gap:10px}
+  button,.profile{width:32px;height:32px}
+  .profile{margin-right:0;color:var(--ink);background:var(--subtle);border:none}
+  .menu{display:block;width:auto;padding:0 12px;font-size:16px}
+  nav{display:none;position:absolute;left:0;top:100%;width:100%;padding:0 24px 16px;background:var(--bg)}
+  nav.open{display:grid;gap:0}
+  nav a{padding:10px 0;border-top:1px solid var(--subtle)}
+  main{padding-block:70px}
+  h1 svg{width:min(78vw,86svh,640px)}
+}
+@media(max-width:370px){header{padding-inline:15px}.actions{gap:6px}.menu{padding:0 9px}main{padding-inline:12px}}
+</style>
+</head>
+<body hidden>
+<noscript><style>body[hidden]{display:block}</style></noscript>
+<header>
+  <a class="brand" href="https://evigbyen.net/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -14 172 108" aria-hidden="true">
+  <path fill="currentColor" d="M-16-14H156V94H-16Z"/>
+  <g transform="translate(6.832 3.904) scale(.9024)" fill="var(--bg)">
+    <path d="M18 26L17 21 22 16 31 14 39 15 40 17 28 29Z"/>
+    <path d="M27 34L38 22 50 15 63 11 70 11 81 17 81 19Q75 26 80 41L73 43 60 50Q49 54 37 55L30 52 25 47 22 55 16 60 8 60 3 56 0 49 2 41Q7 32 20 33Z M56 74L45 76 34 76 27 73 26 69 28 65 37 60 49 59 59 56 59 58Q56 63 56 74Z"/>
+    <path d="M73 8L78 3 85 0Q90 0 99 6L94 11 92 16 88 15Z"/>
+    <path d="M90 45L86 37Q83 30 90 23L91 23Q92 30 97 31L102 30 106 27Q108 24 107 20L108 20Q115 24 117 34L121 33 125 34 130 39 133 47 135 48 136 46 134 38 128 32 120 28Q111 15 96 17L97 13 103 8 109 8Q118 10 126 19L134 29 139 41 140 50 139 60 133 69 125 75 111 79 100 78 92 76 87 72 84 65 80 62Q76 62 70 69L70 71 72 71 78 67 80 68 82 73Q73 78 65 78L61 76 60 71 61 63 65 56 77 49 84 48 93 54 96 53 96 51Z"/>
+  </g>
+  <path transform="translate(6.832 3.904) scale(.9024)" fill="currentColor" d="M97.75 49.5q0 -3.1 3.5 -3.75 4 -.05 4 3.75 0 3 -3.4 3.75 -4.1 .05 -4.1 -3.75Z M116.75 38.5q0 -3.1 3.5 -3.75 4 -.05 4 3.75 0 3 -3.4 3.75 -4.1 .05 -4.1 -3.75Z"/>
+</svg><span>evigbyen<br>home</span></a>
+  <div class="actions">
+    <button class="menu" aria-controls="nav" aria-expanded="false">menu</button>
+    <nav id="nav">
+      <a href="https://evigbyen.net/">home</a>
+      <a href="https://evigbyen.net/academia">academia</a>
+      <a href="https://evigbyen.net/journal">journal</a>
+      <a href="https://evigbyen.net/collections">collections</a>
+      <a href="https://evigbyen.net/post">post</a>
+    </nav>
+    <a class="profile" href="https://evigbyen.net/academia" aria-label="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.75"/><path d="M4.5 20a7.5 6.25 0 0 1 15 0"/></svg></a>
+    <button class="theme" aria-label="dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.6 14.7A9.1 9.1 0 0 1 9.3 3.4a9.1 9.1 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <h1 aria-label="404 page not found">
+    <svg viewBox="0 0 640 235" aria-hidden="true">
+      <g fill="currentColor" fill-rule="evenodd">
+        <path id="four" d="M174 3H132Q142 48 121 100L144 125H197V162H238V125H253V91H238V27H220L197 40V91H162Q178 62 174 3Z"/>
+        <path d="M320 0C278 0 259 30 259 82S278 165 320 165S381 135 381 82S362 0 320 0ZM320 38C335 38 337 59 337 82S335 127 320 127S303 105 303 82S305 38 320 38Z"/>
+        <use href="#four" x="266"/>
+      </g>
+      <g transform="translate(0 155)">
+          <path fill="var(--subtle)" d="M0 76 47 69 108 45 143 51 181 33 237 54 274 48 310 56 342 53 411 26 453 41 494 29 540 49 587 55 640 76Z"/>
+          <path fill="currentColor" d="M0 76 53 72 110 58 156 66 218 54 290 71 362 54 416 61 501 49 550 63 640 76Z"/>
+          <path fill="var(--bg)" d="m361 54 28-8 17 13zM0 76H640V80H0Z"/>
+          <g transform="translate(442 32)">
+            <path fill="currentColor" d="M26 0h4v12h-4Z"/>
+            <path fill="#b6543e" d="M0 12 10 2h21l9 10v13H0Z"/>
+            <path fill="currentColor" d="M-3 13 9 0h22l12 13H19L10 4l-9 9Zm10 3h6v9H7Z"/>
+            <path fill="#ffedbd" d="M23 16h4v5h-4Zm9 0h4v5h-4Z"/>
+          </g>
+      </g>
+    </svg>
+    page not found
+  </h1>
+  <p>redirecting to <a id="destination" href="https://evigbyen.net/academia">evigbyen.net</a> in <span id="time" role="timer">five seconds</span>.</p>
+</main>
+<script>
+route.then(url => {
+  if (url) return location.replace(url);
+  document.body.hidden = false;
+  const time = document.getElementById("time");
+  const destination = document.getElementById("destination");
+  const menu = document.querySelector(".menu");
+  menu.onclick = () => menu.setAttribute("aria-expanded", document.querySelector("nav").classList.toggle("open"));
+  const theme = document.querySelector(".theme");
+  theme.onclick = () => theme.setAttribute("aria-pressed", document.body.classList.toggle("night"));
+  requestAnimationFrame(() => {
+    setTimeout(() => time.textContent = "four seconds", 1000);
+    setTimeout(() => time.textContent = "three seconds", 2000);
+    setTimeout(() => time.textContent = "two seconds", 3000);
+    setTimeout(() => time.textContent = "one second", 4000);
+    setTimeout(() => location.replace(destination.href), 5000);
+  });
+});
+</script>
+</body>
+</html>
